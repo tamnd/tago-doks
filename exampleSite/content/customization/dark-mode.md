@@ -1,7 +1,7 @@
 ---
 title: "Dark mode"
 description: "How the light and dark themes are chosen and stored."
-weight: 20
+weight: 30
 ---
 
 ## How it works
@@ -22,10 +22,7 @@ The toggle button in the navbar flips between the two and saves the result.
 
 ## Changing the palette
 
-Override the variables in your own stylesheet, loaded after the theme. For
-example, to change the accent color:
-
-```css
-:root[data-theme="light"] { --accent: #c2410c; }
-:root[data-theme="dark"]  { --accent: #fb923c; }
-```
+The colors for each theme are CSS variables, so you change them by overriding
+the variables in your own stylesheet. See
+[colors and styling](/customization/colors-and-styling/) for the full list and
+how to load an override.
