@@ -348,12 +348,10 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 14px 18px;
-  border: 1px solid var(--border);
-  border-radius: var(--doks-radius-lg);
   color: var(--fg);
 }
-.doks-pager__link:hover { border-color: var(--accent); text-decoration: none; }
+.doks-pager__link:hover { text-decoration: none; }
+.doks-pager__link:hover .doks-pager__title { text-decoration: underline; text-underline-offset: 2px; }
 .doks-pager__link--next { text-align: right; align-items: flex-end; }
 .doks-pager__dir { font-size: 0.76rem; color: var(--fg-mute); }
 .doks-pager__title { font-weight: 600; color: var(--accent); }
