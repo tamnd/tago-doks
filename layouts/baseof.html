@@ -72,20 +72,32 @@
   <aside class="doks-sidebar" id="doks-sidebar">
     <nav class="doks-nav" aria-label="Documentation">
       {{$cur := .Page.RelPermalink}}
-      {{/* One group per top-level section, listing every page in that section.
-           .Section returns the root section name for every page in the tree, so a
-           nested year/month _index shares the same .Section as its root section.
-           Rendering a group for those nested section pages too made each of them
-           re-list the whole subtree under its own title, so the same report showed
-           up under the root section, its year, and its month. Guard on the section
-           landing page whose permalink is exactly /<section>/, so only the root
-           renders a group; the inner match on .Section then gathers the section's
-           pages at every depth into that one group. */}}
+      {{/* One group per top-level section. Guard on the section landing page whose
+           permalink is exactly /<section>/, so only the root of each section renders
+           a group (a nested year/month _index shares the same .Section as its root).
+
+           Normal sections list every page in the section, flat, ordered by weight.
+           A section that opts in with `list_by: date` (cascaded to its subsections)
+           instead nests its descendant pages by the day they were captured, newest
+           first, so a dated archive like experiments reads as a timeline in the
+           sidebar and needs no hand-maintained ordering. */}}
       {{range (where .Site.Pages "Kind" "section").ByWeight}}
       {{$sec := .Section}}
       {{if eq .RelPermalink (printf "/%s/" $sec)}}
       <div class="doks-nav__group">
-        <p class="doks-nav__title">{{with .LinkTitle}}{{.}}{{else}}{{.Title}}{{end}}</p>
+        <a class="doks-nav__title doks-nav__title--link{{if eq .RelPermalink $cur}} is-active{{end}}" href="{{.RelPermalink | absURL}}">{{with .LinkTitle}}{{.}}{{else}}{{.Title}}{{end}}</a>
+        {{if eq (printf "%v" (.Param "list_by")) "date"}}
+        {{range .RegularPagesRecursive.ByDate.Reverse.GroupByDate "Mon 2 Jan 2006"}}
+        <p class="doks-nav__subtitle">{{.Key}}</p>
+        <ul class="doks-nav__list">
+          {{range .Pages}}
+          {{if not .Draft}}
+          <li><a class="doks-nav__link doks-nav__link--dated{{if eq .RelPermalink $cur}} is-active{{end}}" href="{{.RelPermalink | absURL}}"><span class="doks-nav__time">{{.Date.Format "15:04"}}</span>{{with .LinkTitle}}{{.}}{{else}}{{.Title}}{{end}}</a></li>
+          {{end}}
+          {{end}}
+        </ul>
+        {{end}}
+        {{else}}
         <ul class="doks-nav__list">
           {{range (where $.Site.Pages "Section" $sec).ByWeight}}
           {{if eq .Kind "page"}}
@@ -93,6 +105,7 @@
           {{end}}
           {{end}}
         </ul>
+        {{end}}
       </div>
       {{end}}
       {{end}}

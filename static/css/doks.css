@@ -215,6 +215,27 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2
   background: var(--accent-soft);
   font-weight: 600;
 }
+/* Section title as a link (clickable group heading). */
+.doks-nav__title--link { display: block; text-decoration: none; }
+.doks-nav__title--link:hover { color: var(--fg); text-decoration: none; }
+.doks-nav__title--link.is-active { color: var(--accent); }
+/* Day sub-heading inside a dated (timeline) section. */
+.doks-nav__subtitle {
+  margin: 12px 0 4px;
+  padding: 0 12px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--fg-mute);
+  font-variant-numeric: tabular-nums;
+}
+/* A dated report link: a fixed-width time, then the title. */
+.doks-nav__link--dated { display: flex; gap: 8px; align-items: baseline; }
+.doks-nav__time {
+  flex: none;
+  font-size: 0.76rem;
+  color: var(--fg-mute);
+  font-variant-numeric: tabular-nums;
+}
 
 /* Content area -------------------------------------------------------- */
 .doks-content {
@@ -371,6 +392,33 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2
 .doks-card:hover { border-color: var(--accent); box-shadow: var(--shadow); text-decoration: none; transform: translateY(-1px); transition: all 0.12s ease; }
 .doks-card__title { font-weight: 600; }
 .doks-card__desc { font-size: 0.88rem; color: var(--fg-soft); }
+.doks-card__meta {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--fg-mute);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Timeline (dated section index) -------------------------------------- */
+.doks-timeline { margin-top: 8px; }
+.doks-timeline__month {
+  margin: 40px 0 0;
+  padding-bottom: 8px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--fg);
+  border-bottom: 2px solid var(--border);
+}
+.doks-timeline__month:first-child { margin-top: 12px; }
+.doks-timeline__day { margin-top: 24px; }
+.doks-timeline__date {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--fg-soft);
+  font-variant-numeric: tabular-nums;
+}
+.doks-timeline__day .doks-cards { margin-top: 12px; }
 
 /* Home ---------------------------------------------------------------- */
 .doks-home { padding-top: 8px; }

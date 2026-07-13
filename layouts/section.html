@@ -14,7 +14,40 @@
 
   {{if .Page.ContentHTML}}<div class="doks-prose">{{rawHTML .Page.ContentHTML}}</div>{{end}}
 
-  {{if .Pages}}
+  {{/* Two listing modes.
+       Default: cards of the direct child pages, ordered by weight, for a normal
+       docs section.
+       Timeline: when the section opts in with `list_by: date` in front matter
+       (cascaded to its subsections), list every descendant page at any depth,
+       newest first, grouped by the day it was captured. This keeps a dated
+       archive like the experiments tree self-maintaining: drop a file in the
+       right day folder and it appears in the right place with no index to edit. */}}
+  {{if eq (printf "%v" (.Param "list_by")) "date"}}
+  {{$reports := .RegularPagesRecursive.ByDate.Reverse}}
+  {{if $reports}}
+  <div class="doks-timeline">
+    {{range $reports.GroupByDate "January 2006"}}
+    <h2 class="doks-timeline__month">{{.Key}}</h2>
+    {{range .Pages.GroupByDate "Monday, 2 January"}}
+    <section class="doks-timeline__day">
+      <h3 class="doks-timeline__date">{{.Key}}</h3>
+      <div class="doks-cards">
+        {{range .Pages}}
+        {{if not .Draft}}
+        <a class="doks-card" href="{{.RelPermalink | absURL}}">
+          <span class="doks-card__meta">{{.Date.Format "15:04"}}</span>
+          <span class="doks-card__title">{{with .LinkTitle}}{{.}}{{else}}{{.Title}}{{end}}</span>
+          {{with .Description}}<span class="doks-card__desc">{{.}}</span>{{end}}
+        </a>
+        {{end}}
+        {{end}}
+      </div>
+    </section>
+    {{end}}
+    {{end}}
+  </div>
+  {{end}}
+  {{else if .Pages}}
   <div class="doks-cards">
     {{range .Pages.ByWeight}}
     {{if and (not .Draft) (eq .Kind "page")}}
